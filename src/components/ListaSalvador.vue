@@ -6,7 +6,7 @@
       <input
         class="input-text"
         @keyup.enter="adicionar"
-        v-model="conta"
+        v-model="conta2"
         id="conta"
         type="text"
         placeholder="Digite uma conta..."
@@ -78,19 +78,19 @@ onMounted(() => {
 });
 
 const store = useStore();
-const conta = ref("");
+const conta2 = ref("");
 
-const contas = computed(() => store.getters.getContas);
+const contas = computed(() => store.getters.getContas2);
 
 const adicionar = () => {
-  if (conta.value) {
-    store.commit("setContas", conta.value);
-    conta.value = "";
+  if (conta2.value) {
+    store.commit("setContas2", conta2.value);
+    conta2.value = "";
   }
 };
 
 const excluirConta = (index) => {
-  store.commit("excluirConta", index);
+  store.commit("excluirConta2", index);
 };
 </script>
 
